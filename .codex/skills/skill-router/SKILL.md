@@ -1,12 +1,9 @@
-# Skill Router
-
-## Purpose
-
-Determine which skill should be executed next in order to expand and maintain the research vault.
-
-The router observes the vault state and selects the appropriate skill.
-
 ---
+name: skill-router
+description: Determine which skill should be executed next in order to expand and maintain the research vault.
+---
+
+# Skill Router
 
 ## Inputs
 
