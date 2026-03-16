@@ -16,3 +16,29 @@ args = [
   "semantic-scholar-mcp",
   "serve"
 ]
+[mcp_servers.openalex]
+command = "npx"
+args = ["-y", "openalex-research-mcp", "--email", "you@example.com"]
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp"]
+[mcp_servers.papermcp]
+command = "npx"
+args = [
+  "-y",
+  "@telagod/papermcp"
+]
+env = { 
+  LOG_LEVEL = "error",
+  DEBUG = "",
+  NODE_ENV = "production"
+}
+
+[mcp_servers.latest_science]
+command = "npx"
+args = ["-y", "@futurelab-studio/latest-science-mcp"]
+env = { 
+  LOG_LEVEL = "error",
+  DEBUG = "",
+  NODE_ENV = "production"
+}
