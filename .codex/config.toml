@@ -1,0 +1,18 @@
+[mcp_servers.arxiv]
+command = "uv"
+args = [
+  "tool",
+  "run",
+  "arxiv-mcp-server",
+  "--storage-path",
+  "attachments/arxiv-papers"
+]
+[mcp_servers.semanticscholar]
+command = "uv"
+args = [
+  "run",
+  "--directory",
+  "mcp/semantic-scholar-mcp",
+  "semantic-scholar-mcp",
+  "serve"
+]
