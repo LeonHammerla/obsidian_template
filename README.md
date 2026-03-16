@@ -404,36 +404,124 @@ When uncertain, it should:
 * prefer a stub over a speculative full note
 * create a review note in `00 Inbox`
 
-## Recommended tooling
+## MCP Tool Usage
 
-### Obsidian plugins
+The vault is configured with these MCP servers:
 
-Required:
-- Dataview
-- Templater
+- arxiv
+- semanticscholar
+- openalex
+- playwright
+- papermcp
+- latest_science
 
-Recommended:
-- Omnisearch
-- QuickAdd
+Agents should use these tools deliberately and conservatively.
 
-Optional:
-- Excalidraw
+### Preferred usage by task
 
-### Codex setup
+#### arxiv
+Use `arxiv` for:
+- finding arXiv preprints
+- downloading arXiv papers
+- reading arXiv paper content
+- retrieving arXiv metadata
 
-Recommended:
-- repo-level AGENTS.md
-- skills for paper ingestion, ontology building, linking, reviews
-- MCP tools for OpenAlex, Semantic Scholar, arXiv, and PDF extraction
+Prefer `arxiv` when:
+- the topic is in ML, AI, CS, math, physics, or related fields
+- the paper is known to be on arXiv
+- full paper access is needed quickly
 
-### Claude Code setup
+#### semanticscholar
+Use `semanticscholar` for:
+- citation graph analysis
+- references and cited-by relationships
+- author metadata
+- influential paper discovery
+- paper metadata enrichment
 
-Recommended:
-- project settings committed for the repo
-- skills for the main vault workflows
-- hooks for frontmatter validation and link checks
-- subagents for discovery, ingestion, ontology, and review work
-- MCP tools for research search and PDF/text retrieval
+Prefer `semanticscholar` when:
+- identifying foundational papers
+- finding bridge papers
+- building citation maps
+- enriching paper notes with citation context
+
+#### openalex
+Use `openalex` for:
+- broad scholarly search across disciplines
+- social science and humanities discovery
+- author and institution discovery
+- topic and venue exploration
+- cross-disciplinary literature mapping
+
+Prefer `openalex` when:
+- the field is outside arXiv-heavy disciplines
+- searching philosophy, social science, economics, humanities, or interdisciplinary topics
+- broad discovery is more important than direct PDF retrieval
+
+#### playwright
+Use `playwright` for:
+- websites that do not have a usable API
+- pages that require browser rendering
+- difficult source inspection
+- fallback retrieval when MCP research APIs are insufficient
+
+Do not use `playwright` as the first choice when a structured academic MCP server already provides the needed information.
+
+#### papermcp
+Use `papermcp` as an optional discovery and aggregation tool when:
+- multiple academic sources need to be searched quickly
+- broad paper discovery is needed
+- metadata or PDFs may come from non-primary sources
+
+Treat `papermcp` as a secondary convenience layer, not the sole source of truth.
+
+#### latest_science
+Use `latest_science` for:
+- recent paper discovery
+- fast horizon scanning
+- identifying newly published or newly indexed scientific work
+
+Treat `latest_science` as a scouting tool, not the canonical source for metadata or citations.
+
+### Tool priority rules
+
+When multiple tools could answer the same question, prefer:
+
+1. arxiv for direct arXiv paper retrieval
+2. semanticscholar for citations, references, and author graph
+3. openalex for broad cross-disciplinary discovery
+4. papermcp and latest_science for additional discovery
+5. playwright only as fallback
+
+### Source quality rules
+
+- Prefer structured academic sources over rendered webpages.
+- Prefer primary metadata from research APIs over scraped text.
+- Never create a paper note without retrieving at least metadata or abstract.
+- Never make citation claims unless citation data was actually retrieved.
+- If tool outputs disagree, prefer the more structured and source-specific result and note uncertainty when needed.
+
+### Paper ingestion order
+
+When building the vault for a topic:
+1. use openalex and semanticscholar to identify major papers
+2. use arxiv when a paper is available there for direct access
+3. use semanticscholar for citations and references
+4. use openalex for broader topic expansion
+5. use playwright only for missing or difficult sources
+
+### Social science and humanities guidance
+
+For social science, humanities, and philosophy topics:
+- prefer openalex first
+- use semanticscholar for citation analysis if coverage exists
+- use playwright only when structured tools do not provide enough coverage
+
+### Reliability rules
+
+- Do not assume optional MCP servers are always complete or authoritative.
+- Use multiple tools when validating important papers or relationships.
+- Prefer conservative note creation over speculative synthesis.
 
 ## Recommended working style
 
