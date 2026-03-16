@@ -11,24 +11,10 @@
             "id": "40495d3a379abdfe",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "SOURCE.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "SOURCE"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -217,6 +203,7 @@
   },
   "active": "40495d3a379abdfe",
   "lastOpenFiles": [
+    "SOURCE.md",
     "09-Databases/research_dashboard.md"
   ]
 }

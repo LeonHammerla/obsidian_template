@@ -6,7 +6,120 @@
   "hideUnresolved": false,
   "showOrphans": true,
   "collapse-color-groups": true,
-  "colorGroups": [],
+  "colorGroups": [
+    {
+      "query": "path:00-Inbox  ",
+      "color": {
+        "a": 1,
+        "rgb": 14048348
+      }
+    },
+    {
+      "query": "path:01-Topics  ",
+      "color": {
+        "a": 1,
+        "rgb": 14069084
+      }
+    },
+    {
+      "query": "path:02-MOCs  ",
+      "color": {
+        "a": 1,
+        "rgb": 11392604
+      }
+    },
+    {
+      "query": "path:03-Concepts  ",
+      "color": {
+        "a": 1,
+        "rgb": 6084188
+      }
+    },
+    {
+      "query": "path:04-Papers  ",
+      "color": {
+        "a": 1,
+        "rgb": 6084269
+      }
+    },
+    {
+      "query": "path:05-Authors  ",
+      "color": {
+        "a": 1,
+        "rgb": 6073814
+      }
+    },
+    {
+      "query": "path:06-Questions  ",
+      "color": {
+        "a": 1,
+        "rgb": 6053078
+      }
+    },
+    {
+      "query": "path:07-Research_Ideas  ",
+      "color": {
+        "a": 1,
+        "rgb": 11361494
+      }
+    },
+    {
+      "query": "path:08-Literature_Reviews  ",
+      "color": {
+        "a": 1,
+        "rgb": 14048429
+      }
+    },
+    {
+      "query": "path:09-Databases  ",
+      "color": {
+        "a": 1,
+        "rgb": 8008499
+      }
+    },
+    {
+      "query": "path:10-Ontology  ",
+      "color": {
+        "a": 1,
+        "rgb": 13088921
+      }
+    },
+    {
+      "query": "path:11-Citation_Maps  ",
+      "color": {
+        "a": 1,
+        "rgb": 6058290
+      }
+    },
+    {
+      "query": "path:99-Templates  ",
+      "color": {
+        "a": 1,
+        "rgb": 10280412
+      }
+    },
+    {
+      "query": "path:attachments  ",
+      "color": {
+        "a": 1,
+        "rgb": 5271910
+      }
+    },
+    {
+      "query": "path:scripts  ",
+      "color": {
+        "a": 1,
+        "rgb": 6073814
+      }
+    },
+    {
+      "query": "path:",
+      "color": {
+        "a": 1,
+        "rgb": 6053078
+      }
+    }
+  ],
   "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": 0,
@@ -17,6 +130,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.2962962962962963,
+  "scale": 0.4444444444444444,
   "close": true
 }
