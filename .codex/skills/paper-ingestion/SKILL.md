@@ -44,3 +44,4 @@ Use when a paper has been selected for ingestion from the discovery queue or an 
 - Never summarize from title alone.
 - Prefer metadata -> abstract -> full text.
 - Leave missing fields blank.
+- Always wrap all YAML string values in double quotes.

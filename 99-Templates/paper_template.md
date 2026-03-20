@@ -28,6 +28,8 @@ last_updated:
 
 ## Summary
 
+## Abstract
+
 ## Problem
 
 ## Method

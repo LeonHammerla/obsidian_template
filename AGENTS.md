@@ -638,6 +638,14 @@ influence_report
 
 All notes must contain YAML frontmatter.
 
+YAML Safety Rule:
+
+All string values in frontmatter must be enclosed in double quotes.
+
+Never leave string values unquoted, especially if they may contain:
+- colons
+- special characters
+- URLs
 ---
 
 # Atomic Note Rule
