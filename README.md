@@ -411,6 +411,381 @@ Tasks:
 
 ---
 
+# Advanced Prompts
+
+These prompts allow you to **target specific improvements** in the vault.
+
+Use them when the dashboard or your inspection shows gaps.
+
+---
+
+## Author Extraction & Author Notes
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan all paper notes in 04-Papers.
+
+Tasks:
+1. extract all authors from paper metadata
+2. create author notes in 05-Authors if they do not exist
+3. link papers to authors using authored_by
+4. optionally add basic metadata (affiliation if available)
+
+Rules:
+- do not duplicate author notes
+- prefer exact name matching
+- do not invent missing metadata
+```
+
+---
+
+## Enrich Author Graph
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Improve author nodes in 05-Authors.
+
+Tasks:
+- link authors to their papers
+- identify frequently occurring authors
+- detect collaboration patterns (co-authors)
+- optionally link authors to topics
+
+Do not invent affiliations or biographies.
+```
+
+---
+
+## Find Missing Concepts
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan all paper notes in 04-Papers.
+
+Tasks:
+- identify important concepts mentioned in papers but missing in 03-Concepts
+- create new concept notes
+- link them to papers via evidence_for
+
+Rules:
+- avoid duplicates
+- prefer atomic concepts
+- create stubs if uncertain
+```
+
+---
+
+## Strengthen Weak Concepts
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Identify concepts with few supporting papers.
+
+Tasks:
+- find additional papers supporting these concepts using MCP tools
+- update concept notes with new evidence
+- improve definitions if necessary
+
+Do not add speculative links.
+```
+
+---
+
+## Find Orphan Notes
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan the vault for orphan notes.
+
+Tasks:
+- find notes with few or no links
+- connect them to relevant concepts, papers, or topics
+
+Rules:
+- only create links with real semantic relationships
+- do not force connections
+```
+
+---
+
+## Improve Ontology Coverage
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Analyze ontology in 10-Ontology.
+
+Tasks:
+- identify missing subfields or categories
+- expand ontology based on papers and concepts
+- ensure parent-child relationships are consistent
+
+Do not create overly granular nodes unless justified.
+```
+
+---
+
+## Map Concepts to Ontology
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Tasks:
+- link all concept notes to appropriate ontology nodes
+- ensure each concept belongs to at least one subfield
+
+Avoid weak or ambiguous mappings.
+```
+
+---
+
+## Detect Duplicate Concepts
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan 03-Concepts for duplicate or highly similar notes.
+
+Tasks:
+- identify potential duplicates
+- suggest merges in a review note in 00-Inbox
+
+Do not automatically merge notes.
+```
+
+---
+
+## Improve MOCs
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Improve Maps of Content in 02-MOCs.
+
+Tasks:
+- ensure key concepts and papers are included
+- remove clutter
+- organize sections logically
+
+MOCs should remain curated and readable.
+```
+
+---
+
+## Build Citation Clusters
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Use:
+- semanticscholar
+- openalex
+
+Tasks:
+- identify clusters of related papers
+- group them into cluster notes
+- update citation maps
+
+Do not fabricate citation relationships.
+```
+
+---
+
+## Identify Bridge Papers
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Analyze citation graph.
+
+Tasks:
+- find papers that connect different subfields
+- mark them as bridge_between in YAML
+- highlight them in citation maps
+```
+
+---
+
+## Expand Literature Reviews
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Update literature reviews.
+
+Tasks:
+- incorporate newly added papers
+- refine structure
+- improve synthesis
+
+Focus on explanation, not repetition.
+```
+
+---
+
+## Generate Timeline of Research
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Tasks:
+- analyze publication years of papers
+- identify key milestones
+- add a timeline section to literature reviews
+```
+
+---
+
+## Extract Methods
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan papers for methods.
+
+Tasks:
+- identify recurring methods
+- create or update ontology method nodes
+- link papers to methods
+
+Avoid creating overly specific method nodes.
+```
+
+---
+
+## Extract Datasets and Benchmarks
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan papers for datasets and benchmarks.
+
+Tasks:
+- create ontology nodes for datasets
+- link papers using applies_to or related fields
+
+Do not invent dataset names.
+```
+
+---
+
+## Improve Research Ideas
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Refine notes in 07-Research_Ideas.
+
+Tasks:
+- clarify problem statements
+- link to supporting concepts and papers
+- improve feasibility descriptions
+```
+
+---
+
+## Generate New Research Ideas
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Analyze the vault.
+
+Tasks:
+- detect underexplored areas
+- identify repeated limitations
+- generate new research ideas
+
+Each idea must include:
+- motivation
+- why it matters
+- a possible approach
+```
+
+---
+
+## Validate YAML Frontmatter
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Scan all notes.
+
+Tasks:
+- ensure YAML is valid
+- ensure all string fields are quoted
+- check required fields exist
+
+Fix minor issues but do not restructure notes.
+```
+
+---
+
+## Clean Up the Vault
+
+```
+Read SOURCE.md and AGENTS.md.
+
+Perform a light cleanup.
+
+Tasks:
+- fix broken links
+- normalize naming conventions
+- ensure notes are in correct folders
+
+Do not delete content.
+```
+
+---
+
+# How to use these prompts
+
+Use them when:
+
+- the dashboard shows a weakness
+    
+- a part of the vault feels incomplete
+    
+- you want to improve one specific layer
+    
+
+Examples:
+
+|situation|prompt|
+|---|---|
+|no author notes|Author Extraction|
+|weak concept graph|Strengthen Concepts|
+|messy graph|Find Orphans + Improve MOCs|
+|missing synthesis|Expand Literature Reviews|
+|unclear research direction|Generate Research Ideas|
+
+---
+
+# Key insight
+
+These prompts are powerful because they are:
+
+```text
+small
+focused
+repeatable
+safe
+```
+
+This is much better than:
+
+```text
+"improve the entire vault"
+```
+
+---
+
+If you want, I can next give you a **perfect “weekly workflow plan”** (like a checklist) so you always know exactly which prompts to run and in what order.
 # MCP Tool Usage
 
 The vault is configured with these MCP servers:
